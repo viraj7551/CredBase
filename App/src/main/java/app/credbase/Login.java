@@ -122,7 +122,8 @@ public class Login extends HttpServlet {
 	private boolean get_user_details(String username, String password) {
 	   boolean flag = false;
 		try {
-			ps = con.prepareStatement("select * from user where username = ? and password = ?; ");
+			
+			ps = con.prepareStatement("select user_id, username, new_password from user_profile_info inner join user_password_info using(user_id) where username=? and new_password=?;");
 			ps.setString(1, username);
 			ps.setString(2, password);
 			ResultSet rs = ps.executeQuery();

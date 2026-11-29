@@ -47,7 +47,7 @@
 </nav>
 
 	<section>
-		<div class="container">
+		<div class="container get_credential_list">
 			<div class="section-tab-list">
 				<ul>
 					<li><a href="generate_password.jsp">Generate Password</a></li>

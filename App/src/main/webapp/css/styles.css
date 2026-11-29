@@ -400,6 +400,47 @@ td{
 	   margin: 30% auto;
 	   
 	}
+		
+	.grey-qo-regular{
+	  font-size:70px;
+	}
+
+   .menu-items>ul>li>a>h3{
+	  font-size:27px;
+   }
+   
+    .profile-icon {
+    	width:55px;
+    }
+	.menu-items {
+	margin-left: 230px;
+   }
+   
+   
+   .password_management{
+      margin:340px -80px;
+      height:80vh;
+   }
+   
+   #filtered-value-emoji{
+    display:none;
+   }
+   
+   .container.add_credential_main_container{
+      margin:340px -80px;
+      height:80vh;
+   }
+   
+   .container.get_credential_list{
+         margin:340px -80px;
+      height:80vh;
+   }
+   
+   .section-filter-container{
+     height:66vh;
+   }
+
+   
 }
 
 

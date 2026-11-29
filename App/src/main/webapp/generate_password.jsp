@@ -43,7 +43,7 @@
 		</div>
 	</nav>	
 	<section>
-		<div class="container">
+		<div class="container password_management">
 			<div class="section-tab-list">
 				<ul>
 					<li><a class="active" href="#">Generate Password</a></li>

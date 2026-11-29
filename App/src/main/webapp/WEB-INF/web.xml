@@ -11,14 +11,4 @@
     <welcome-file>default.htm</welcome-file>
     <welcome-file>default.xhtml</welcome-file>
   </welcome-file-list>
-  <servlet>
-    <description></description>
-    <display-name>SetPassword</display-name>
-    <servlet-name>SetPassword</servlet-name>
-    <servlet-class>app.credbase.SetPassword</servlet-class>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>SetPassword</servlet-name>
-    <url-pattern>/SetPassword</url-pattern>
-  </servlet-mapping>
 </web-app>

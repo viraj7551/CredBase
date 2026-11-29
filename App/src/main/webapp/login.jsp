@@ -54,7 +54,7 @@
 					<a href="register.jsp">Don't have account ? Sign-Up</a>
 				</div>
 				<div class="additional-section">
-					<a href="verify_email.jsp">Reset Password</a>
+					<a href="verify_email02.jsp">Reset Password</a>
 				</div>
 			</form>
 		</div>
