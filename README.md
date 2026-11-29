@@ -21,6 +21,7 @@ In order to access service user has to get register themselves, Remembering cred
 - Credentials List
 - Session Tracking
 - Validate Form Input
+- Web & Mobile screen Responsive
 
 # Technologies Used &#x1F680;
 - HTML 5
