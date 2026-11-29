@@ -18,7 +18,7 @@
 	<%
     session.invalidate(); 
 %>
-	<div class="container">
+	<div class="container" id="loginContainer">
 		<div class="brand-loggo">
 			<h3 class="brand-name grey-qo-regular">CredBase</h3>
 		</div>

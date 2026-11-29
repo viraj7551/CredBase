@@ -24,10 +24,11 @@
 		</div>
 		<div class="login-form-container">
 			<form name="f1" autocomplete="off" action="/App/VerifyEmail" method="post"
-				onSubmit="return validate3();">
+				>
 				<div class="input-field">
 					<input type="text" placeholder="Enter email*" name="email"
 						required />
+						
 				</div>
 				<div class="input-field">
 					<span class="alert-label" id="email-alert"></span>

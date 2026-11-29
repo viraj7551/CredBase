@@ -19,7 +19,7 @@ public class ResetPassword extends HttpServlet {
 	private static String driver = "com.mysql.cj.jdbc.Driver";
 	private static String url = "jdbc:mysql://localhost:3306/credbase";
 	private static String username = "root";
-	private static String password = "<<Your Database Password>>";
+	private static String password = "Viraj@6937";
     PreparedStatement ps = null;
     Connection con = null;
     PrintWriter pw = null;
@@ -44,7 +44,7 @@ public class ResetPassword extends HttpServlet {
 		
 		
 		HttpSession session = request.getSession(true);
-		String email=  (String) session.getAttribute("emailId");
+		int user_id = (Integer) session.getAttribute("user_id");
 		
 		//check for existing password / new password / confirm password nulll value
 		if(new_password == null || confirm_password == null) {
@@ -92,7 +92,7 @@ public class ResetPassword extends HttpServlet {
 				}
 			}else {
 				// update password
-				boolean IsPasswordUpdated = update_new_password(new_password, confirm_password, email);
+				boolean IsPasswordUpdated = update_new_password(new_password, confirm_password, user_id);
 				if(!IsPasswordUpdated) {
 				    pw.println("<script type=\"text/javascript\">"); 
 					pw.println("alert('something went wrong while updating password, Please try again.!');"); 
@@ -108,15 +108,15 @@ public class ResetPassword extends HttpServlet {
 		}
 	}
 	
-	private boolean update_new_password(String password, String confirm_password,String email) {
+	private boolean update_new_password(String password, String confirm_password,int user_id) {
 		boolean flag = false;
 		try {
-			ps = con.prepareStatement("update user set password = ? ,"
+			ps = con.prepareStatement("update user_password_info set new_password = ? ,"
 					+ " confirm_password= ? "
-					+ "where email= ?;");
+					+ "where user_id= ?;");
 			ps.setString(1, password);
 			ps.setString(2, confirm_password);
-			ps.setString(3, email);
+			ps.setInt(3, user_id);
 			ps.executeUpdate();
 			flag = true;
 		}

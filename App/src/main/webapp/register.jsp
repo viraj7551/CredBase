@@ -22,42 +22,36 @@
 		<div class="login-form-container">
 			<form name="f1" autocomplete="off" action="/App/Register" method="post"
 				autocomplete="off" onSubmit="return validate2();">
+				
+				
 				<div class="input-field">
-					<input id="firstname" type="text" placeholder="Enter firstname*"
-						name="firstname" required /> <input id="lastname" type="text"
-						placeholder="Enter lastname*" name="lastname" required />
+					<input type="text" placeholder="Enter your firstname" name="firstname" required />
 				</div>
+				
+				 <br>
+				
+				<div class="input-field">
+					<input type="text" placeholder="Enter your lastname" name="lastname" required />
+				</div>
+				
 				<div class="input-field">
 					<span class="alert-label" id="name-alert-label">Invalid name</span>
 				</div>
 
 				<div class="input-field">
-					<input type="text" placeholder="Enter username123*" name="username" required />
+					<input type="text" placeholder="Enter your username" name="username" required />
 				</div>
 				<div class="input-field">
 					<span class="alert-label" id="username-alert-label"></span>
 				</div>
 				<div class="input-field">
-					<input type="text" placeholder="Enter email@gmail.com*" name="email"
+					<input type="text" placeholder="Enter your email" name="email"
 						required />
 				</div>
 				<div class="input-field">
 					<span class="alert-label" id="email-alert-label"></span>
 				</div>
-				<div class="input-field">
-					<input type="password" placeholder="Enter password*" name="password"
-						required />
-				</div>
-				<div class="input-field">
-					<span class="alert-label" id="password-alert-label"></span>
-				</div>
-				<div class="input-field">
-					<input type="password" placeholder="Retype confirm password*"
-						name="confirm_password" required />
-				</div>
-				<div class="input-field">
-					<span class="alert-label" id="confirm-password-alert-label"></span>
-				</div>
+				
 				<div class="loginsubmit">
 					<input class="formsubmit" id="signinSubmit" type="submit"
 						value="Register" />

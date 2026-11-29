@@ -16,7 +16,7 @@
 </head>
 <body>
 	<% 
-    if(session.getAttribute("emailId") == null){
+    if(session.getAttribute("user_id") == null){
     	response.sendRedirect("verify_email.jsp");
     }
  %>
@@ -32,14 +32,14 @@
 					<span class="alert-label" id="newpassword-alert-label"></span>
 				</div>
 				<div class="input-field">
-					<input type="password" placeholder="New Password*"
+					<input type="password" placeholder="New Password"
 						name="new_password" required />
 				</div>
 				<div class="input-field">
 					<span class="alert-label" id="existing_password-alert-label"></span>
 				</div>
 				<div class="input-field">
-					<input type="password" placeholder="Confirm New Password*"
+					<input type="password" placeholder="Confirm New Password"
 						name="confirm_new_password" required />
 				</div>
 				<div class="input-field">
@@ -47,7 +47,7 @@
 				</div>
 				<div class="loginsubmit">
 					<input class="formsubmit" id="signinSubmit" type="submit"
-						value="Reset Password" />
+						value="Set Password" />
 				</div>
 				<div class="additional-section">
 					<a href="verify_email.jsp"> Back</a>

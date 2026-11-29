@@ -24,7 +24,7 @@ public class Register extends HttpServlet {
 	private static String driver = "com.mysql.cj.jdbc.Driver";
 	private static String url = "jdbc:mysql://localhost:3306/credbase";
 	private static String username = "root";
-	private static String password = "<<Your Database Password>>";
+	private static String password = "Viraj@6937";
     PreparedStatement ps = null;
     Connection con = null;
     PrintWriter pw = null;
@@ -47,11 +47,9 @@ public class Register extends HttpServlet {
 		String lastname = request.getParameter("lastname");
 		String username = request.getParameter("username");
 		String email = request.getParameter("email");
-		String password  = request.getParameter("password");
-		String confirm_password = request.getParameter("confirm_password");
 		
 		//check for field null values
-		if(firstname == null || lastname == null || username == null || email == null || password == null || confirm_password ==null) {
+		if(firstname == null || lastname == null || username == null || email == null) {
 			if(firstname == null) {
 			    pw.println("<script type=\"text/javascript\">"); 
 				pw.println("alert('firstname field cannot be empty, Please enter firstname');"); 
@@ -67,21 +65,11 @@ public class Register extends HttpServlet {
 				pw.println("alert('username field cannot be empty, Please enter username');"); 
 				pw.println("location='register.jsp';"); 
 				pw.println("</script>");
-			}else if(email == null) {
+			}else {
 			    pw.println("<script type=\"text/javascript\">"); 
 				pw.println("alert('email field cannot be empty, Please enter username');"); 
 				pw.println("location='register.jsp';"); 
 				pw.println("</script>");
-			}else if(password == null) {
-			    pw.println("<script type=\"text/javascript\">"); 
-				pw.println("alert('password field cannot be empty, Please enter password');"); 
-				pw.println("location='register.jsp';"); 
-				pw.println("</script>");
-			}else {
-			    pw.println("<script type=\"text/javascript\">"); 
-				pw.println("alert('confirm password field cannot be empty, Please enter password');"); 
-				pw.println("location='register.jsp';"); 
-				pw.println("</script>");				
 			}
 		}else {
 			 //check for the field length
@@ -89,10 +77,8 @@ public class Register extends HttpServlet {
              int lastname_length = lastname.length();
              int username_length = username.length();
              int email_length = email.length();
-             int password_length = password.length();
-             int confirm_password_length = confirm_password.length();
              
-             if((firstname_length < 5 || firstname_length > 10) || (lastname_length < 5 || lastname_length > 10) || (username_length < 5 || username_length > 10) || (email_length < 9 || email_length > 20) || (password_length < 6 || password_length > 15) || (confirm_password_length < 6 || confirm_password_length > 15)) {
+             if((firstname_length < 5 || firstname_length > 10) || (lastname_length < 5 || lastname_length > 10) || (username_length < 5 || username_length > 10) || (email_length < 9 || email_length > 30)) {
             	 if(firstname_length < 5 || firstname_length > 10) {
             		 if(firstname_length < 5) {
          			    pw.println("<script type=\"text/javascript\">"); 
@@ -129,7 +115,7 @@ public class Register extends HttpServlet {
          				pw.println("location='register.jsp';"); 
          				pw.println("</script>");
             		 }
-            	 }else if(email_length < 9 || email_length > 20) {
+            	 }else {
             		 if(email_length < 9) {
           			    pw.println("<script type=\"text/javascript\">"); 
          				pw.println("alert('email field value cannot be less than 9 characters..!');"); 
@@ -137,50 +123,9 @@ public class Register extends HttpServlet {
          				pw.println("</script>");
             		 }else {
            			    pw.println("<script type=\"text/javascript\">"); 
-          				pw.println("alert('email field value cannot be more than 20 characters..!');"); 
+          				pw.println("alert('email field value cannot be more than 30 characters..!');"); 
           				pw.println("location='register.jsp';"); 
           				pw.println("</script>");            			 
-            		 }
-            	 }else {
-                      
-            		 if((password != confirm_password) || (confirm_password != password)) {
-                         if(password != confirm_password) {
-             			    pw.println("<script type=\"text/javascript\">"); 
-               				pw.println("alert('password and confirm-password are mismatched !');"); 
-               				pw.println("location='register.jsp';"); 
-               				pw.println("</script>");            			 
-                         }else {
-             			    pw.println("<script type=\"text/javascript\">"); 
-               				pw.println("alert('password and confirm-password are mismatched !');"); 
-               				pw.println("location='register.jsp';"); 
-               				pw.println("</script>");            			 
-                         }
-            		 }else {
-            			 if(password_length < 6 || password_length > 15){
-            				 if(password_length < 6) {
-                  			    pw.println("<script type=\"text/javascript\">"); 
-                   				pw.println("alert('password field value cannot be less than 6 characters.!');"); 
-                   				pw.println("location='register.jsp';"); 
-                   				pw.println("</script>");            					 
-            				 }else {
-                   			    pw.println("<script type=\"text/javascript\">"); 
-                    			pw.println("alert('password field value cannot be more than 15 characters.!');"); 
-                    			pw.println("location='register.jsp';"); 
-                    			pw.println("</script>");            					             					 
-            				 }
-            			 }else {
-            				 if(confirm_password_length < 6) {
-                   			    pw.println("<script type=\"text/javascript\">"); 
-                    			pw.println("alert('confirm-password field value cannot be less than 6 characters.!');"); 
-                    			pw.println("location='register.jsp';"); 
-                    			pw.println("</script>");            					 
-            				 }else {
-                   			    pw.println("<script type=\"text/javascript\">"); 
-                    			pw.println("alert('confirm-password field value cannot be more than 15 characters.!');"); 
-                    			pw.println("location='register.jsp';"); 
-                    			pw.println("</script>");            					 
-            				 }
-            			 }
             		 }
             	 }
             	 
@@ -188,17 +133,14 @@ public class Register extends HttpServlet {
             	 //check if user entry exists
             	 boolean IsUserExists = check_for_user_entry(username);
             	 if(!IsUserExists) {
-            		 boolean IsUserRegistered = insert_entry_into_register_table(firstname, lastname, username, email, password, confirm_password);
+            		 boolean IsUserRegistered = insert_entry_into_register_table(firstname, lastname, username, email);
             		 if(!IsUserRegistered) {
              			pw.println("<script type=\"text/javascript\">"); 
              			pw.println("alert('something went wrong while registering..! Please try again');"); 
              			pw.println("location='register.jsp';"); 
              			pw.println("</script>");              			 
             		 }else {
-              			pw.println("<script type=\"text/javascript\">"); 
-              			pw.println("alert('user registered successfully...!');"); 
-              			pw.println("location='login.jsp';"); 
-              			pw.println("</script>");   
+              			response.sendRedirect("verify_email.jsp");
             		 }    
             	 }else {
          			pw.println("<script type=\"text/javascript\">"); 
@@ -215,7 +157,7 @@ public class Register extends HttpServlet {
 	private boolean check_for_user_entry(String username) {
 		boolean flag = false;
 		try {
-			ps = con.prepareStatement("select * from user where username = ?;");
+			ps = con.prepareStatement("select * from user_profile_info where username = ?;");
 			ps.setString(1, username);
 			ResultSet rs = ps.executeQuery();
 			if(rs.next()) {
@@ -230,16 +172,14 @@ public class Register extends HttpServlet {
 		return flag;
 	}
 	
-	private boolean insert_entry_into_register_table(String firstname, String lastname, String username, String email, String password, String confirm_password) {
+	private boolean insert_entry_into_register_table(String firstname, String lastname, String username, String email) {
 		boolean flag = false;
 		try {
-			ps = con.prepareStatement("insert into user(firstname,lastname,username,email,password,confirm_password)Values(?,?,?,?,?,?);");
+			ps = con.prepareStatement("insert into user_profile_info(firstname,lastname,username,email)Values(?,?,?,?);");
 		    ps.setString(1, firstname);
 		    ps.setString(2, lastname);
 		    ps.setString(3, username);
 		    ps.setString(4, email);
-		    ps.setString(5, password);
-		    ps.setString(6,confirm_password);
 		    ps.executeUpdate();
 		    flag = true;
 		}

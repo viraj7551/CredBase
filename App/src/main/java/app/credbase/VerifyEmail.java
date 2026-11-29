@@ -22,7 +22,7 @@ public class VerifyEmail extends HttpServlet {
 	private static String driver = "com.mysql.cj.jdbc.Driver";
 	private static String url = "jdbc:mysql://localhost:3306/credbase";
 	private static String username = "root";
-	private static String password = "<<Your Database Password>>";
+	private static String password = "Viraj@6937";
     PreparedStatement ps = null;
     Connection con = null;
     PrintWriter pw = null;
@@ -54,7 +54,7 @@ public class VerifyEmail extends HttpServlet {
 		}else {
 			//check for email length
 			int email_length = email.length();
-			if(email_length < 6 || email_length > 20) {
+			if(email_length < 6 || email_length > 30) {
 				if(email_length < 6) {
 				    pw.println("<script type=\"text/javascript\">"); 
 					pw.println("alert('email field value cannot be less than 7 characters');"); 
@@ -76,18 +76,39 @@ public class VerifyEmail extends HttpServlet {
 							pw.println("</script>");  
 					 }else {
 						 
+						 
+						    int read_user_id = read_user_info_detail(email);
 							HttpSession session = request.getSession(true);
-							session.setAttribute("emailId",email);
-						    response.sendRedirect("reset_password.jsp");
+							session.setAttribute("user_id",read_user_id);
+						    response.sendRedirect("set_password.jsp");
 					 }
 		    }
 		}
 	}
 	
+	
+	private int read_user_info_detail(String email) {
+		
+		int user_id = 0;
+		try {
+			ps = con.prepareStatement("select user_id from user_profile_info where email = ?;");
+			ps.setString(1, email);
+			ResultSet rs= ps.executeQuery();
+			if(rs.next()) {
+				user_id = rs.getInt("user_id");
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+		return user_id;
+	}
+	
+	
 	private boolean check_for_email(String email) {
 		boolean flag = false;
 		try {
-			ps = con.prepareStatement("select * from user where email = ?;");
+			ps = con.prepareStatement("select * from user_profile_info where email = ?;");
 			ps.setString(1, email);
 			ResultSet rs = ps.executeQuery();
 			if(rs.next()) {

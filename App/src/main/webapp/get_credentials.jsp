@@ -71,11 +71,11 @@
                String driver = "com.mysql.cj.jdbc.Driver";
                String url = "jdbc:mysql://localhost:3306/credbase";
                String uname = "root";
-               String password = "<<Your Database Password>>"; 
+               String password = "root"; 
                try{
             	  Class.forName(driver);
             	  Connection con = DriverManager.getConnection(url,uname,password);
-            	  PreparedStatement ps = con.prepareStatement("select * from credential");
+            	  PreparedStatement ps = con.prepareStatement("select * from credentials");
             	  ResultSet rs = ps.executeQuery();
             	  while(rs.next()){
                   String userId = rs.getString("userId");

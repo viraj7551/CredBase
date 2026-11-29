@@ -388,13 +388,34 @@ td{
 }
 
 
-@media screen and (min-device-width: 1080px) and (max-device-width: 1920px){
-form{
-	padding:10px;
-}	
-.container{
-  width: 29%;
+
+@media(max-width: 440px){
+	
+	body{
+	  height:5vh;
+	}
+	
+	.container{
+	   width: 72%;
+	   margin: 30% auto;
+	   
+	}
 }
 
 
+@media (min-width: 441px) and (max-width: 768px){
+   
+	.container{
+	   width: 72%;
+	   margin: 30% auto;
+	   
+	}
+}
+
+@media (min-width:769px) and (max-width:1024px){
+	.container{
+	   width: 72%;
+	   margin: 30% auto;
+	   
+	}
 }

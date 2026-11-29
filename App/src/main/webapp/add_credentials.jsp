@@ -62,7 +62,7 @@
 						</div>
 						<div class="inputfield">
 							<input style="width:100%" type="password" placeholder="credential value 1 * "
-								name="credval1" /> 
+								name="password" /> 
 						</div>
 						<div class="formSubmit">
 							<input type="submit" value="ADD CREDENTIAL">

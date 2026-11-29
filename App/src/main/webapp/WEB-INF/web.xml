@@ -13,12 +13,12 @@
   </welcome-file-list>
   <servlet>
     <description></description>
-    <display-name>AddCredential</display-name>
-    <servlet-name>AddCredential</servlet-name>
-    <servlet-class>app.credbase.AddCredential</servlet-class>
+    <display-name>SetPassword</display-name>
+    <servlet-name>SetPassword</servlet-name>
+    <servlet-class>app.credbase.SetPassword</servlet-class>
   </servlet>
   <servlet-mapping>
-    <servlet-name>AddCredential</servlet-name>
-    <url-pattern>/AddCredential</url-pattern>
+    <servlet-name>SetPassword</servlet-name>
+    <url-pattern>/SetPassword</url-pattern>
   </servlet-mapping>
 </web-app>

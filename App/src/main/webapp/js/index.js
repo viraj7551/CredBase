@@ -390,10 +390,16 @@ function validate3(){
 			email_alert.innerText="please enter correct email address";
 			return false;			
 		}		
-		else if(emailVal.length < 12 || emailVal.length > 20){
-			email_alert.style.display="block";
-			email_alert.style.fontSize="12px";
-			email_alert.innerText="please enter email character > 12 and < 20";
+		else if(emailVal.length < 12 || emailVal.length > 30){
+            if(emailVal.length < 12){
+				email_alert.style.display="block";
+				email_alert.style.fontSize="12px";
+				email_alert.innerText="please enter email character greater than 12";
+			}else{
+				email_alert.style.display="block";
+				email_alert.style.fontSize="12px";
+				email_alert.innerText="please enter email character less than 30";				
+			}
 			return false;		
 		}
 		else{
