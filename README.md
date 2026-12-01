@@ -48,10 +48,11 @@ In order to access service user has to get register themselves, Remembering cred
       - use credbase;
       - create table user_profile_info(user_id int primary key auto_increment,firstname varchar(10) Not Null, lastname varchar(10) not null, username varchar(10) not null, email varchar(30) not null);
       - create table user_password_info(password_id int primary key auto_increment, new_password varchar(15) not null, confirm_password varchar(15) not null, user_id int);
+      - alter table user_password_info add constraint foreign key(user_id) references user_profile_info(user_id);
         
       - create table credentials(sitename varchar(20) NOT NULL, username varchar(20) NOT NULL, credential1 varchar(15) NOT NULL,
         userId varchar(10));
-      - alter table credentials add constraint Foreign Key (userId) references user(username);
+      - alter table credentials add constraint Foreign Key (user_id) references user_profile_info(user_id);
 
 2. Clone the project into local workspace
      - git clone https://github.com/viraj7551/CredBase
