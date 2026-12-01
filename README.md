@@ -46,8 +46,9 @@ In order to access service user has to get register themselves, Remembering cred
       Follow below sql queries:
       - create database credbase;
       - use credbase;
-      - create table user(firstname varchar(10) NOT NULL, lastname varchar(10) NOT NULL, username varchar(10) PRIMARY KEY, email varchar(20) NOT NULL, 
-        password varchar(15) NOT NULL, confirm_password varchar(15) NOT NULL);
+      - create table user_profile_info(user_id int primary key auto_increment,firstname varchar(10) Not Null, lastname varchar(10) not null, username varchar(10) not null, email varchar(30) not null);
+      - create table user_password_info(password_id int primary key auto_increment, new_password varchar(15) not null, confirm_password varchar(15) not null, user_id int);
+        
       - create table credentials(sitename varchar(20) NOT NULL, username varchar(20) NOT NULL, credential1 varchar(15) NOT NULL,
         userId varchar(10));
       - alter table credentials add constraint Foreign Key (userId) references user(username);
